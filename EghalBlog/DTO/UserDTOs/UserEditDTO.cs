@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace EghalBlog.DTO
+namespace EghalBlog.DTO.UserDTOs
 {
     public class UserEditDTO
     {

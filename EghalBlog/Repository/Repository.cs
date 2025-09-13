@@ -17,9 +17,9 @@ namespace EghalBlog.Repository
             dbSet.Add(entity);
         }
 
-        public void Delete(int id)
+        public void Delete(T entity)
         {
-            dbSet.Remove(GetById(id));
+            dbSet.Remove(entity);
         }
 
         public List<T> GetAll()

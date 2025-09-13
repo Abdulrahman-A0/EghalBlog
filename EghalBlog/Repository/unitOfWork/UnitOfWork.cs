@@ -6,6 +6,9 @@ namespace EghalBlog.Repository.unitOfWork
     public class UnitOfWork : IUnitOfWork
     {
         private readonly AppDbContext context;
+        private IRepository<Category> _categories;
+        private IRepository<Post> _posts;
+        private IRepository<Comment> _comments;
 
         public UnitOfWork(AppDbContext _context)
         {
@@ -15,11 +18,11 @@ namespace EghalBlog.Repository.unitOfWork
         {
             get
             {
-                if (Categories == null)
+                if (_categories == null)
                 {
                     return new Repository<Category>(context);
                 }
-                return Categories;
+                return _categories;
             }
         }
 
@@ -27,11 +30,11 @@ namespace EghalBlog.Repository.unitOfWork
         {
             get
             {
-                if (Posts == null)
+                if (_posts == null)
                 {
                     return new Repository<Post>(context);
                 }
-                return Posts;
+                return _posts;
             }
         }
 
@@ -39,11 +42,11 @@ namespace EghalBlog.Repository.unitOfWork
         {
             get
             {
-                if (Comments == null)
+                if (_comments == null)
                 {
                     return new Repository<Comment>(context);
                 }
-                return Comments;
+                return _comments;
             }
         }
 

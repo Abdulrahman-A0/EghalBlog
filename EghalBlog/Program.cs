@@ -27,6 +27,13 @@ namespace EghalBlog
 
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
+            builder.Services.AddCors(op => op.AddPolicy("da7oom", p =>
+            {
+                p.AllowAnyOrigin()
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+            }));
+
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
@@ -115,6 +122,7 @@ namespace EghalBlog
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+            app.UseCors("da7oom");
 
             app.UseAuthorization();
 

@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
-using EghalBlog.DTO;
 using EghalBlog.DTO.Response;
+using EghalBlog.DTO.UserDTOs;
 using EghalBlog.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
