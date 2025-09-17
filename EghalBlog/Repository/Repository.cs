@@ -6,7 +6,7 @@ namespace EghalBlog.Repository
 {
     public class Repository<T> : IRepository<T> where T : class
     {
-        private readonly DbSet<T> dbSet;
+        protected readonly DbSet<T> dbSet;
 
         public Repository(AppDbContext _context)
         {

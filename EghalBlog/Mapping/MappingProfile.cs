@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using EghalBlog.DTO.CategoryDTOs;
+using EghalBlog.DTO.PostDTOs;
 using EghalBlog.DTO.UserDTOs;
 using EghalBlog.Models;
 
@@ -18,6 +19,12 @@ namespace EghalBlog.Mapping
 
             CreateMap<CategoryDTO, Category>().ReverseMap();
             CreateMap<CategoryResponseDTO, Category>().ReverseMap();
+
+            CreateMap<PostDTO, Post>()
+                .ForMember(dest => dest.CreatedDate, opt => opt.MapFrom(src => DateTime.Now));
+            CreateMap<Post, PostResponseDTO>()
+                .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.User.Name))
+                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name));
         }
     }
 }
