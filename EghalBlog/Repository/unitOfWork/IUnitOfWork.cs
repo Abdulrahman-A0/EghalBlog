@@ -6,7 +6,7 @@ namespace EghalBlog.Repository.unitOfWork
     {
         IRepository<Category> Categories { get; }
         IPostRepository Posts { get; }
-        IRepository<Comment> Comments { get; }
+        ICommentRepository Comments { get; }
         void Save();
     }
 }

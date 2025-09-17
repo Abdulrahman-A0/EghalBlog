@@ -8,7 +8,7 @@ namespace EghalBlog.Repository.unitOfWork
         private readonly AppDbContext context;
         private IRepository<Category> _categories;
         private IPostRepository _posts;
-        private IRepository<Comment> _comments;
+        private ICommentRepository _comments;
 
         public UnitOfWork(AppDbContext _context)
         {
@@ -38,13 +38,13 @@ namespace EghalBlog.Repository.unitOfWork
             }
         }
 
-        public IRepository<Comment> Comments
+        public ICommentRepository Comments
         {
             get
             {
                 if (_comments == null)
                 {
-                    return new Repository<Comment>(context);
+                    return new CommentRepository(context);
                 }
                 return _comments;
             }
